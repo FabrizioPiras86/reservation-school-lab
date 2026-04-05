@@ -1,0 +1,80 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --srb-bg: #f4f6f9;
+  --srb-surface: #ffffff;
+  --srb-surface-alt: #eef2f7;
+  --srb-text: #1d2733;
+  --srb-muted: #667085;
+  --srb-border: #d6dce5;
+  --srb-accent: #1f5eff;
+  --srb-accent-soft: rgba(31, 94, 255, 0.1);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--srb-text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 94, 255, 0.08), transparent 32%),
+    linear-gradient(180deg, #f8fafc 0%, var(--srb-bg) 100%);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+a {
+  color: var(--srb-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.page-card {
+  background: var(--srb-surface);
+  border: 1px solid var(--srb-border);
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.section-label {
+  color: var(--srb-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.soft-badge {
+  background: var(--srb-accent-soft);
+  color: var(--srb-accent);
+  border: 1px solid rgba(31, 94, 255, 0.18);
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--srb-border);
+  color: var(--srb-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--srb-border);
+}
+
+.navbar-brand {
+  letter-spacing: 0.01em;
+}
+
+.compact-muted {
+  color: var(--srb-muted);
+  font-size: 0.92rem;
+}

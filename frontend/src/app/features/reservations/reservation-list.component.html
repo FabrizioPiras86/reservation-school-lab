@@ -1,0 +1,96 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-label">Reservations</div>
+    <h1 class="h3 fw-semibold mb-0">Reservations</h1>
+  </div>
+  <a routerLink="/reservations/new" class="btn btn-primary">New reservation</a>
+</div>
+
+<div *ngIf="message" class="alert mb-3" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-danger'">
+  {{ message }}
+</div>
+
+<div class="page-card p-3 p-lg-4 mb-3">
+  <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" formControlName="date">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Room</label>
+      <select class="form-select" formControlName="roomId">
+        <option value="">All rooms</option>
+        <option *ngFor="let room of rooms" [value]="room.id">{{ room.name }}</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Room type</label>
+      <select class="form-select" formControlName="roomType">
+        <option value="">All types</option>
+        <option [value]="roomType.CLASSROOM">Classroom</option>
+        <option [value]="roomType.LABORATORY">Laboratory</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="">All statuses</option>
+        <option [value]="reservationStatus.ACTIVE">Active</option>
+        <option [value]="reservationStatus.CANCELLED">Cancelled</option>
+      </select>
+    </div>
+    <div class="col-12 d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Apply filters</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()">Reset</button>
+    </div>
+  </form>
+</div>
+
+<div class="page-card p-3 p-lg-4">
+  <div *ngIf="loading" class="text-secondary">Loading reservations...</div>
+
+  <div *ngIf="!loading && reservations.length === 0" class="text-secondary">
+    No reservations match the current filters.
+  </div>
+
+  <div class="table-responsive" *ngIf="!loading && reservations.length > 0">
+    <table class="table align-middle mb-0">
+      <thead>
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Room</th>
+        <th>Requester</th>
+        <th>Purpose</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let reservation of reservations">
+        <td>{{ reservation.reservationDate | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ reservation.startTime }} - {{ reservation.endTime }}</td>
+        <td>
+          <div class="fw-semibold">{{ reservation.roomName }}</div>
+          <div class="small text-secondary">{{ roomTypeLabel(reservation.roomType) }}</div>
+        </td>
+        <td>
+          <div class="fw-semibold">{{ reservation.requesterName }}</div>
+          <div class="small text-secondary">{{ reservation.classGroup }}</div>
+        </td>
+        <td>{{ reservation.purpose }}</td>
+        <td>
+          <span class="badge rounded-pill" [ngClass]="statusClass(reservation.status)">
+            {{ reservation.status }}
+          </span>
+        </td>
+        <td class="text-end">
+          <a [routerLink]="['/reservations', reservation.id, 'edit']" class="btn btn-sm btn-outline-secondary me-2">Edit</a>
+          <button *ngIf="reservation.status === reservationStatus.ACTIVE" type="button" class="btn btn-sm btn-outline-warning me-2" (click)="cancelReservation(reservation)">Cancel</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteReservation(reservation)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

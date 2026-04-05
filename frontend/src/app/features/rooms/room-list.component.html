@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <div class="section-label">Rooms</div>
+    <h1 class="h3 fw-semibold mb-0">Rooms and labs</h1>
+  </div>
+  <a routerLink="/rooms/new" class="btn btn-primary">New room</a>
+</div>
+
+<div *ngIf="message" class="alert mb-3" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-danger'">
+  {{ message }}
+</div>
+
+<div class="page-card p-3 p-lg-4">
+  <div *ngIf="loading" class="text-secondary">Loading rooms...</div>
+
+  <div *ngIf="!loading && rooms.length === 0" class="text-secondary">
+    No rooms available.
+  </div>
+
+  <div class="table-responsive" *ngIf="!loading && rooms.length > 0">
+    <table class="table align-middle mb-0">
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Capacity</th>
+        <th>Equipment</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let room of rooms">
+        <td class="fw-semibold">{{ room.name }}</td>
+        <td>
+          <span class="badge rounded-pill soft-badge">{{ typeLabel(room.type) }}</span>
+        </td>
+        <td>{{ room.capacity }}</td>
+        <td class="text-secondary">{{ room.equipment || '—' }}</td>
+        <td>
+          <span class="badge rounded-pill" [ngClass]="room.available ? 'text-bg-success' : 'text-bg-secondary'">
+            {{ room.available ? 'Available' : 'Unavailable' }}
+          </span>
+        </td>
+        <td class="text-end">
+          <a [routerLink]="['/rooms', room.id, 'edit']" class="btn btn-sm btn-outline-secondary me-2">Edit</a>
+          <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteRoom(room)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

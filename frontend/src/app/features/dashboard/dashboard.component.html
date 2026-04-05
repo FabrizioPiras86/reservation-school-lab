@@ -1,0 +1,66 @@
+<div class="page-card p-4 p-lg-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <div class="section-label mb-2">Overview</div>
+      <h1 class="display-6 fw-semibold mb-3">School room booking</h1>
+      <p class="lead mb-0 text-secondary">
+        A compact view of rooms and reservations for day-to-day school scheduling.
+      </p>
+    </div>
+    <div class="col-lg-5 text-lg-end">
+      <a routerLink="/reservations/new" class="btn btn-primary me-2 mb-2">New reservation</a>
+      <a routerLink="/rooms/new" class="btn btn-outline-primary mb-2">New room</a>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="alert alert-light border page-card">Loading data...</div>
+
+<div class="row g-3 mb-4" *ngIf="!loading">
+  <div class="col-md-4">
+    <div class="page-card p-4 h-100">
+      <div class="section-label mb-2">Rooms</div>
+      <div class="display-6 fw-semibold">{{ totalRooms }}</div>
+      <div class="compact-muted">Registered rooms and labs</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="page-card p-4 h-100">
+      <div class="section-label mb-2">Active reservations</div>
+      <div class="display-6 fw-semibold">{{ activeReservations }}</div>
+      <div class="compact-muted">Reservations currently in force</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="page-card p-4 h-100">
+      <div class="section-label mb-2">Today</div>
+      <div class="display-6 fw-semibold">{{ todayReservations }}</div>
+      <div class="compact-muted">Reservations scheduled for today</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3" *ngIf="!loading">
+  <div class="col-lg-6">
+    <div class="page-card p-4 h-100">
+      <h2 class="h5 fw-semibold mb-3">Room split</h2>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span>Classrooms</span>
+        <span class="badge rounded-pill soft-badge">{{ classrooms }}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2">
+        <span>Laboratories</span>
+        <span class="badge rounded-pill soft-badge">{{ laboratories }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="page-card p-4 h-100">
+      <h2 class="h5 fw-semibold mb-3">Quick links</h2>
+      <div class="d-grid gap-2">
+        <a routerLink="/reservations" class="btn btn-outline-secondary text-start">Open reservations list</a>
+        <a routerLink="/rooms" class="btn btn-outline-secondary text-start">Open rooms list</a>
+      </div>
+    </div>
+  </div>
+</div>
